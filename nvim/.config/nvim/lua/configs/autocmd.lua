@@ -7,7 +7,10 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 
 vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
 	pattern = "*.no",
-	command = "setlocal noexpandtab tabstop=4 shiftwidth=4 softtabstop=4",
+	callback = function()
+		vim.keymap.set("i", ";;", "::", { buffer = true, silent = true })
+		vim.cmd("setlocal noexpandtab tabstop=4 shiftwidth=4 softtabstop=4")
+	end,
 })
 
 vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
