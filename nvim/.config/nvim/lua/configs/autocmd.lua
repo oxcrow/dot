@@ -9,7 +9,7 @@ vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
 	pattern = "*.no",
 	callback = function()
 		vim.keymap.set("i", ";;", "::", { buffer = true, silent = true })
-		vim.cmd("setlocal noexpandtab tabstop=4 shiftwidth=4 softtabstop=4")
+		vim.cmd("setlocal expandtab tabstop=4 shiftwidth=4 softtabstop=4")
 	end,
 })
 

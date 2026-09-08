@@ -12,7 +12,9 @@ return {
 				latte = {
 					base = "#deded1",
 					-- text = "#1b1212",
-					text = "#212529",
+					-- text = "#212529", -- original
+					-- text = "#454040",
+					text = "#2b2a2a",
 
 					rosewater = "#000000",
 					flamingo = "#000000",
