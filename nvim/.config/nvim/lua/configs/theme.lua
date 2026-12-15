@@ -4,7 +4,7 @@ local force_light_mode = false
 local force_dark_mode = false
 
 -- Set common themes
-local light_theme = "catppuccin"
+local light_theme = "bamboo"
 local dark_theme = "sunbather"
 
 if mode == 0 then

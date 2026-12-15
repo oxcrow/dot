@@ -31,6 +31,7 @@ return {
 		formatters_by_ft = {
 			lua = { "stylua" },
 			cpp = { "clang_format" },
+			nim = { "nimpretty" },
 			-- Conform can also run multiple formatters sequentially
 			-- python = { "isort", "black" },
 			--

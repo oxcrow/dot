@@ -53,6 +53,7 @@ vim.keymap.set("i", "jj", "<esc>:w<cr>", { silent = true })
 -- hop.nvim keys to move around in buffers
 vim.keymap.set("n", "<leader>l", ":HopLineStart<cr>", { silent = true })
 vim.keymap.set("n", "t", ":HopWord<cr>", { silent = true })
+vim.keymap.set("n", "T", ":HopChar2<cr>", { silent = true })
 vim.keymap.set("v", "t", "<esc>:HopWord<cr>", { silent = true })
 
 -- Use a to append to end of line

@@ -6,8 +6,34 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 })
 
 vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
+	pattern = "*.nim",
+	callback = function()
+		-- vim.opt_local.conceallevel = 2
+		-- vim.opt_local.concealcursor = "nv"
+		-- vim.cmd([[syntax match ArrowConceal "let " conceal]])
+		vim.cmd("setlocal expandtab tabstop=4 shiftwidth=4 softtabstop=4")
+	end,
+})
+
+vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
 	pattern = "*.no",
 	callback = function()
+		vim.keymap.set("i", ";;", "::", { buffer = true, silent = true })
+		-- vim.opt_local.conceallevel = 2
+		-- vim.opt_local.concealcursor = "n"
+		-- vim.cmd([[syntax match ArrowConceal "{" conceal]])
+		-- vim.cmd([[syntax match ArrowConceal "}" conceal]])
+		vim.cmd("setlocal expandtab tabstop=4 shiftwidth=4 softtabstop=4")
+	end,
+})
+
+vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
+	pattern = "*.on",
+	callback = function()
+		vim.lsp.start({
+			name = "nols",
+			cmd = { "go", "run", "-C", "/root/work/code/no/nox/", "-gcflags=./...=-N -l", ".", "--", "tool", "lsp" },
+		})
 		vim.keymap.set("i", ";;", "::", { buffer = true, silent = true })
 		vim.cmd("setlocal expandtab tabstop=4 shiftwidth=4 softtabstop=4")
 	end,
@@ -29,6 +55,8 @@ vim.api.nvim_create_autocmd("FileType", {
 		vim.opt_local.conceallevel = 2
 		vim.opt_local.concealcursor = "nv"
 		vim.cmd([[syntax match ArrowConceal "->" conceal cchar=. ]])
+		vim.cmd([[syntax match ArrowConceal "\.m" conceal cchar=. ]])
+		vim.cmd([[syntax match ArrowConceal "->m" conceal cchar=. ]])
 	end,
 })
 

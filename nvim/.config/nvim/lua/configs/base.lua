@@ -88,11 +88,13 @@ vim.o.textwidth = 80
 -- Minimal number of screen lines to keep above and below the cursor.
 vim.o.scrolloff = 10
 
+-- Expand te to tabnew
+vim.cmd("cnoreabbrev te tabe")
+
 -- Set neovim filetypes based on extension
 vim.filetype.add({
 	pattern = {
 		[".gitconfig"] = "gitconfig",
-		[".*.nxn"] = "javascript",
-		[".*.no"] = "javascript",
+		[".*.no"] = "go",
 	},
 })
