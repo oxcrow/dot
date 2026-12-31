@@ -30,6 +30,6 @@ return {
 		},
 		-- WARN: Indentation provided by treesitter is horrible.
 		-- It is better to disable it and use neovim's auto/smart indent.
-		indent = { enable = false, disable = { "ruby" } },
+		indent = { enable = false, disable = { "ruby", "ocaml", "scheme" } },
 	},
 }

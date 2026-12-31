@@ -1,6 +1,6 @@
 return {
 	"preservim/vim-pencil",
-	ft = { "markdown", "text", "gitcommit" },
+	ft = { "markdown", "latex", "tex", "text", "gitcommit" },
 	init = function()
 		-- Enforce soft wrapping at column 60
 		vim.g["pencil#wrapModeDefault"] = "soft"

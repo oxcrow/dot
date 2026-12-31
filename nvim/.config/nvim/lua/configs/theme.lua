@@ -1,26 +1,23 @@
 -- Set theme mode by force
-local mode = 1
+local mode = "light"
 local force_light_mode = false
 local force_dark_mode = false
 
 -- Set common themes
 local light_theme = "bamboo"
-local dark_theme = "sunbather"
+local dark_theme = "murphy"
 
-if mode == 0 then
-	force_light_mode = false
-	force_dark_mode = true
-else
+if mode == "light" then
 	force_light_mode = true
 	force_dark_mode = false
+else
+	force_light_mode = false
+	force_dark_mode = true
 end
 
 if force_light_mode then
 	vim.o.background = "light"
 	vim.cmd.colorscheme(light_theme)
-	-- local white = "#f0f0f0"
-	-- vim.api.nvim_set_hl(0, "Normal", { bg = white })
-	-- vim.api.nvim_set_hl(0, "NormalNC", { bg = white })
 end
 
 if force_dark_mode then

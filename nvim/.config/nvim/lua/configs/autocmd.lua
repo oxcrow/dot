@@ -18,11 +18,15 @@ vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
 vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
 	pattern = "*.no",
 	callback = function()
-		vim.keymap.set("i", ";;", "::", { buffer = true, silent = true })
+		vim.opt.rtp:prepend(vim.fn.expand("~/work/code/no/std/ide/nvim/"))
+		vim.cmd("runtime! syntax/no.vim")
+		vim.cmd("runtime! ftplugin/no.lua")
+		-- vim.keymap.set("i", ";;", "::", { buffer = true, silent = true })
 		-- vim.opt_local.conceallevel = 2
 		-- vim.opt_local.concealcursor = "n"
 		-- vim.cmd([[syntax match ArrowConceal "{" conceal]])
 		-- vim.cmd([[syntax match ArrowConceal "}" conceal]])
+		-- vim.cmd("setlocal expandtab tabstop=2 shiftwidth=2 softtabstop=2")
 		vim.cmd("setlocal expandtab tabstop=4 shiftwidth=4 softtabstop=4")
 	end,
 })
@@ -36,6 +40,15 @@ vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile" }, {
 		})
 		vim.keymap.set("i", ";;", "::", { buffer = true, silent = true })
 		vim.cmd("setlocal expandtab tabstop=4 shiftwidth=4 softtabstop=4")
+	end,
+})
+
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = { "lisp", "clojure", "scheme", "fennel", "racket" },
+	callback = function()
+		vim.opt_local.indentexpr = "" -- disable the dumbfuck indenter that pushes to the right
+		vim.opt_local.lisp = true
+		vim.opt_local.lispwords:append("recurse")
 	end,
 })
 

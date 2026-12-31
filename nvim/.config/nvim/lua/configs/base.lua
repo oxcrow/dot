@@ -95,6 +95,12 @@ vim.cmd("cnoreabbrev te tabe")
 vim.filetype.add({
 	pattern = {
 		[".gitconfig"] = "gitconfig",
-		[".*.no"] = "go",
+		-- [".*.no"] = "scheme",
+	},
+})
+
+vim.filetype.add({
+	extension = {
+		no = "no",
 	},
 })
